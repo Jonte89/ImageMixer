@@ -1,14 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
-const ACCEPTED_TYPES = [
-  "image/jpeg",
-  "image/jpg",
-  "image/webp",
-  "image/png",
-];
-const ACCEPT_ATTR = ".jpg,.jpeg,.webp,.png";
+import { ACCEPT_ATTR, validateImageFile } from "@/lib/upload";
 
 type UploadZoneProps = {
   label: string;
@@ -43,8 +36,9 @@ export default function UploadZone({
 
   const handleFile = (candidate: File | undefined) => {
     if (!candidate) return;
-    if (!ACCEPTED_TYPES.includes(candidate.type)) {
-      setLocalError("Use a .jpg, .jpeg, .webp or .png image.");
+    const problem = validateImageFile(candidate);
+    if (problem) {
+      setLocalError(problem);
       return;
     }
     setLocalError(null);
