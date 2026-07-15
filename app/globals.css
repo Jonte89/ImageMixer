@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  /* Filson heritage palette */
+  --color-cream: #e7dfcf;
+  --color-cream-deep: #ded4c0;
+  --color-ink: #1a1a1a;
+  --color-muted: #6b6455;
+}
+
+@theme inline {
+  --color-cream: var(--color-cream);
+  --color-cream-deep: var(--color-cream-deep);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --font-display: var(--font-anton);
+  --font-sans: var(--font-inter);
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reusable Filson patterns */
+.dashed-divider {
+  border: none;
+  border-top: 2px dotted var(--color-ink);
+  opacity: 0.7;
+}
+
+.micro-label {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.display-type {
+  font-family: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+}
