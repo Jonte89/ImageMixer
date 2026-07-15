@@ -2,27 +2,47 @@
 /node_modules
 /.pnp
 .pnp.*
+.yarn/*
+.pnpm-store/
 
 # next.js
 /.next/
 /out/
-
-# production
 /build
+next-env.d.ts
 
-# misc
-.DS_Store
+# vercel / deployment
+.vercel
+
+# testing / coverage
+/coverage
+
+# env files (keep the example, ignore everything with real secrets)
+.env
+.env.*
+!.env.example
+
+# secrets / credentials
 *.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+credentials.*
 
-# debug
+# logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.pnpm-debug.log*
 
-# env files (keep the example, ignore everything with real secrets)
-.env*
-!.env.example
-
-# typescript
+# typescript / caches
 *.tsbuildinfo
-next-env.d.ts
+
+# editors / os
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
