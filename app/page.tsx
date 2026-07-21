@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import UploadZone from "@/components/UploadZone";
 import ResultPanel from "@/components/ResultPanel";
+import AccountBar from "@/components/AccountBar";
 
 export default function Home() {
   const [image1, setImage1] = useState<File | null>(null); // person
@@ -81,6 +82,8 @@ export default function Home() {
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 sm:px-6">
+      <AccountBar />
+
       {/* Utility bar */}
       <div className="flex items-center justify-between border-b border-ink py-2.5 text-[0.6rem] font-semibold uppercase tracking-[0.18em]">
         <span className="flex gap-4">

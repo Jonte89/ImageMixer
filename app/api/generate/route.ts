@@ -3,6 +3,7 @@ import {
   MAX_FILE_SIZE_BYTES,
   validateImageFile,
 } from "@/lib/upload";
+import { createClient } from "@/lib/supabase/server";
 
 // Webhook URL comes only from the environment — never hardcode it. This keeps
 // the endpoint out of the client bundle and out of source control.
@@ -17,6 +18,16 @@ const UPSTREAM_TIMEOUT_MS = 120_000;
 export const maxDuration = 120;
 
 export async function POST(request: NextRequest) {
+  // Require an authenticated user. Middleware already gates this route, but we
+  // check here too so the API can never be used without a valid session.
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return NextResponse.json({ error: "Not authenticated." }, { status: 401 });
+  }
+
   if (!WEBHOOK_URL) {
     // Misconfiguration — log server-side, return a generic message to the client.
     console.error("N8N_WEBHOOK_URL is not set.");
